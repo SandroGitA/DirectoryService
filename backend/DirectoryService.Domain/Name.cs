@@ -12,7 +12,7 @@ public sealed record Name
     public static Name CreateName(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentNullException(nameof(name), "Department name cannot be null or empty.");
+            throw new ArgumentException("Название не должно быть пустым или состоять только из пробелов.", nameof(name));
 
         return new Name(name);
     }

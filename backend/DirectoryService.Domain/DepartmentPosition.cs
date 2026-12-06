@@ -20,10 +20,10 @@ public class DepartmentPosition
     public static DepartmentPosition CreateDepartmentPosition(Guid departmentId, Guid positionId)
     {
         if (departmentId == Guid.Empty)
-            throw new ArgumentNullException(nameof(departmentId));
+            throw new ArgumentException("Идентификатор подразделения не должен быть пустым.", nameof(departmentId));
         
         if (positionId == Guid.Empty)
-            throw new ArgumentNullException(nameof(positionId));
+            throw new ArgumentException("Идентификатор должности не должен быть пустым.", nameof(positionId));
         
         return new DepartmentPosition(departmentId, positionId);
     }

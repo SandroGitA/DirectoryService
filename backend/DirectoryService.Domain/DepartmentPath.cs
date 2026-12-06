@@ -11,7 +11,8 @@ public sealed record DepartmentPath
 
     public static DepartmentPath Create(Slug slug, DepartmentPath? parentPath = null)
     {
-        ArgumentNullException.ThrowIfNull(slug);
+        if (slug is null)
+            throw new ArgumentNullException(nameof(slug), "Для построения пути подразделения необходимо передать slug.");
 
         var value = parentPath is null
             ? slug.Value

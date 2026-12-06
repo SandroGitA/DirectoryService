@@ -16,7 +16,7 @@ public class Position
 
     private Position(Name name)
     {
-        Id = Guid.NewGuid();
+        Id = Guid.CreateVersion7();
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;

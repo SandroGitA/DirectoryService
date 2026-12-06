@@ -22,7 +22,7 @@ public class Department
 
     private Department(Name name, DepartmentPath path, Slug slug, Guid? parentId = null)
     {
-        Id = Guid.NewGuid();
+        Id = Guid.CreateVersion7();
         Name = name;
         Path = path;
         Slug = slug;

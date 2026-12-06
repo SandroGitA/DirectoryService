@@ -20,9 +20,9 @@ public class DepartmentLocation
     public static DepartmentLocation CreateDepartmentLocation(Guid departmentId, Guid locationId)
     {
         if (departmentId == Guid.Empty)
-            throw new ArgumentNullException(nameof(departmentId));
+            throw new ArgumentException("Идентификатор подразделения не должен быть пустым.", nameof(departmentId));
         if (locationId == Guid.Empty)
-            throw new ArgumentNullException(nameof(locationId));
+            throw new ArgumentException("Идентификатор локации не должен быть пустым.", nameof(locationId));
 
         return new DepartmentLocation(departmentId, locationId);
     }

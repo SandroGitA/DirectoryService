@@ -18,7 +18,7 @@ public class Location
 
     private Location(Name name, string address)
     {
-        Id = Guid.NewGuid();
+        Id = Guid.CreateVersion7();
         Name = name;
         Address = address;
         CreatedAt = DateTime.UtcNow;
@@ -28,7 +28,7 @@ public class Location
     public static Location CreateLocation(string name, string address)
     {
         if (string.IsNullOrWhiteSpace(address))
-            throw new ArgumentNullException(nameof(address));
+            throw new ArgumentException("Адрес не должен быть пустым или состоять только из пробелов.", nameof(address));
 
         var createdName = Name.CreateName(name);
 
